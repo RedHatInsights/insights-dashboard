@@ -69,6 +69,18 @@ objects:
           defaults:
             w: 1
             h: 4
+        # Road Map widget
+        - scope: dashboard
+          module: ./RoadMapWidget
+          featureFlag: insights-dashboard.widget_revamp
+          config:
+            title: Roadmap
+            headerLink:
+              href: /insights/planning/roadmap?viewFilter=relevant&addedToRoadmap=lastMonthToDate
+              title: Visit roadmap
+          defaults:
+            w: 1
+            h: 4
       # RHINENG-32999: starter base template for the widget revamp dashboard
       # (layoutType "dashboard-insightsDashboard"). Placeholder layout until
       # the real Day-0 default dashboard lands in RHINENG-33013 — uses the
@@ -81,14 +93,18 @@ objects:
             sm:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
               - { w: 1, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
+              - { w: 1, h: 4, cx: 0, cy: 8, i: 'dashboard-./RoadMapWidget' }
             md:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
+              - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
             lg:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
+              - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
             xl:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
+              - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
       searchEntries:
         - id: dashboard-insights
