@@ -1,0 +1,22 @@
+.insd-c-roadmap-widget {
+    overflow: hidden;
+
+    &__stat {
+        min-width: 0;
+        text-align: center;
+    }
+
+    &__count {
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 40px;
+    }
+
+    &__icon--status {
+        color: var(--pf-t--color--red-orange--60);
+    }
+
+    &__icon--warning {
+        color: var(--pf-t--color--yellow--40);
+    }
+}

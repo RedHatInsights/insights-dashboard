@@ -257,6 +257,42 @@ export default defineMessages({
       'Inventory widget - workspace chip label when no workspace filter is applied',
     defaultMessage: 'Default',
   },
+  roadMapWidgetDeprecations: {
+    id: 'roadMapWidgetDeprecations',
+    description: 'Road Map widget - upcoming deprecations label',
+    defaultMessage: 'Deprecations',
+  },
+  roadMapWidgetChanges: {
+    id: 'roadMapWidgetChanges',
+    description: 'Road Map widget - upcoming changes label',
+    defaultMessage: 'Changes',
+  },
+  roadMapWidgetAdditions: {
+    id: 'roadMapWidgetAdditions',
+    description: 'Road Map widget - upcoming additions and enhancements label',
+    defaultMessage: 'Additions & enhancements',
+  },
+  roadMapWidgetViewRoadmap: {
+    id: 'roadMapWidgetViewRoadmap',
+    description: 'Road Map widget - view roadmap CTA label',
+    defaultMessage: 'View roadmap',
+  },
+  roadMapWidgetDayZeroTitle: {
+    id: 'roadMapWidgetDayZeroTitle',
+    description: 'Road Map widget - Day 0 (no systems) state title',
+    defaultMessage: 'No Roadmap',
+  },
+  roadMapWidgetDayZeroBody: {
+    id: 'roadMapWidgetDayZeroBody',
+    description: 'Road Map widget - Day 0 (no systems) state body',
+    defaultMessage:
+      'View the latest updates on upcoming Red Hat Enterprise Linux features, tailored to your systems. Add systems to Inventory to view only upcoming features relevant to your organization.',
+  },
+  roadMapWidgetLearnMore: {
+    id: 'roadMapWidgetLearnMore',
+    description: 'Road Map widget - Day 0 learn more CTA label',
+    defaultMessage: 'Learn more',
+  },
   remediationsTotal: {
     id: 'remediationsTotal',
     description: 'Remediations - remediations total',
