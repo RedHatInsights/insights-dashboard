@@ -196,6 +196,10 @@ module.exports = {
         __dirname,
         './src/PresentationalComponents/Widgets/InventoryWidget.tsx',
       ),
+      './PatchesWidget': resolve(
+        __dirname,
+        './src/PresentationalComponents/Widgets/PatchesWidget.tsx',
+      ),
     },
   },
   frontendCRDPath: 'frontend.yaml',

@@ -47,6 +47,53 @@ export default defineMessages({
     description: 'Link text of the widget access denied state',
     defaultMessage: 'Learn more',
   },
+  patchesWidgetSecurity: {
+    id: 'patchesWidgetSecurity',
+    description: 'Patches widget - security advisories legend label',
+    defaultMessage: 'Security advisories',
+  },
+  patchesWidgetBugFixes: {
+    id: 'patchesWidgetBugFixes',
+    description: 'Patches widget - bug fixes legend label',
+    defaultMessage: 'Bug fixes',
+  },
+  patchesWidgetEnhancements: {
+    id: 'patchesWidgetEnhancements',
+    description: 'Patches widget - enhancements legend label',
+    defaultMessage: 'Enhancements',
+  },
+  patchesWidgetViewAffectedSystems: {
+    id: 'patchesWidgetViewAffectedSystems',
+    description: 'Patches widget - view affected systems CTA label',
+    defaultMessage: 'View affected systems',
+  },
+  patchesWidgetEmptyTitle: {
+    id: 'patchesWidgetEmptyTitle',
+    description: 'Patches widget - empty state title',
+    defaultMessage: 'No Patches',
+  },
+  patchesWidgetEmptyBody: {
+    id: 'patchesWidgetEmptyBody',
+    description: 'Patches widget - empty state body',
+    defaultMessage:
+      'Security advisories, bug fixes, and enhancements will appear here.',
+  },
+  patchesWidgetLearnMore: {
+    id: 'patchesWidgetLearnMore',
+    description: 'Patches widget - empty state learn more link label',
+    defaultMessage: 'Learn more',
+  },
+  patchesWidgetAriaDesc: {
+    id: 'patchesWidgetAriaDesc',
+    description:
+      'Patches widget - description of the advisories pie chart for screen readers',
+    defaultMessage: 'Advisories broken down by type',
+  },
+  patchesWidgetAriaTitle: {
+    id: 'patchesWidgetAriaTitle',
+    description: 'Patches widget - title of the advisories pie chart',
+    defaultMessage: 'Advisories by type',
+  },
   testWidgetSystems: {
     id: 'testWidgetSystems',
     description: 'System count shown by the spike test widget',
