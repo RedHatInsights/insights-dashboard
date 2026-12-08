@@ -13,7 +13,8 @@
 .insd-c-inventory-widget,
 .insd-c-cves-widget,
 .insd-c-cves-severity-widget,
-.insd-c-roadmap-widget {
+.insd-c-roadmap-widget,
+.insd-c-patches-widget {
   overflow: hidden;
 }
 
@@ -62,5 +63,33 @@
 
   &__icon--warning {
     color: var(--pf-t--color--yellow--40);
+  }
+}
+
+// Patches widget (RHINENG-33003)
+.insd-c-patches-widget {
+  &__chart {
+    flex-shrink: 0;
+  }
+
+  &__legend {
+    min-width: 0;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  &__legend-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: var(
+      --insd-c-patches-widget__legend-dot--BackgroundColor
+    );
   }
 }

@@ -208,6 +208,10 @@ module.exports = {
         __dirname,
         './src/PresentationalComponents/Widgets/RoadMapWidget.tsx',
       ),
+      './PatchesWidget': resolve(
+        __dirname,
+        './src/PresentationalComponents/Widgets/PatchesWidget.tsx',
+      ),
     },
   },
   frontendCRDPath: 'frontend.yaml',
