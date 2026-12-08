@@ -55,6 +55,13 @@ describe('WidgetStates', () => {
     expect(screen.getByText('No systems registered yet')).toBeVisible();
   });
 
+  it('should render a custom empty title when provided', () => {
+    renderStates(<WidgetStates state="empty" emptyTitle="No CVEs" />);
+
+    expect(screen.getByText('No CVEs')).toBeVisible();
+    expect(screen.queryByText('No data yet')).not.toBeInTheDocument();
+  });
+
   it('should render a custom empty action when provided', () => {
     renderStates(
       <WidgetStates
