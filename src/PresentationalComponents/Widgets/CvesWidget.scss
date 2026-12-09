@@ -1,0 +1,13 @@
+.insd-c-cves-widget {
+  overflow: hidden;
+}
+
+.insd-c-cves-widget__tabs {
+  --pf-v6-c-tabs__item--m-current__link--after--BorderColor: var(
+    --pf-t--global--text--color--link--default
+  );
+  --pf-v6-c-tabs__item--PaddingBlockStart: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingBlockEnd: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingInlineStart: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingInlineEnd: var(--pf-t--global--spacer--xs);
+}

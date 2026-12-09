@@ -152,6 +152,53 @@ export default defineMessages({
     description: 'Vulnerability card known exploits cta text',
     defaultMessage: 'View known exploits',
   },
+  cvesWidgetKnownExploitsTab: {
+    id: 'cvesWidgetKnownExploitsTab',
+    description: 'CVEs widget Known exploits tab label',
+    defaultMessage: 'Known exploits',
+  },
+  cvesWidgetSecurityRulesTab: {
+    id: 'cvesWidgetSecurityRulesTab',
+    description: 'CVEs widget Security rules tab label',
+    defaultMessage: 'Security rules',
+  },
+  cvesWidgetKnownExploitsDescription: {
+    id: 'cvesWidgetKnownExploitsDescription',
+    description: 'CVEs widget known exploits count description',
+    defaultMessage: 'CVEs with known exploits impacting 1 or more systems',
+  },
+  cvesWidgetSecurityRulesDescription: {
+    id: 'cvesWidgetSecurityRulesDescription',
+    description: 'CVEs widget security rules count description',
+    defaultMessage: 'CVEs with security rules impacting 1 or more systems',
+  },
+  cvesWidgetViewSecurityRules: {
+    id: 'cvesWidgetViewSecurityRules',
+    description: 'CVEs widget security rules CTA',
+    defaultMessage: 'View security rules',
+  },
+  cvesWidgetEmptyTitle: {
+    id: 'cvesWidgetEmptyTitle',
+    description: 'CVEs widget empty state title',
+    defaultMessage: 'No CVEs',
+  },
+  cvesWidgetEmptyBody: {
+    id: 'cvesWidgetEmptyBody',
+    description: 'CVEs widget empty state body',
+    defaultMessage:
+      'CVEs with known exploits impacting your connected systems will appear here.',
+  },
+  cvesSeverityWidgetEmptyBody: {
+    id: 'cvesSeverityWidgetEmptyBody',
+    description: 'CVEs by severity widget empty state body',
+    defaultMessage:
+      'CVEs with severity ratings impacting your connected systems will appear here.',
+  },
+  cvesSeverityWidgetViewAll: {
+    id: 'cvesSeverityWidgetViewAll',
+    description: 'CVEs by severity widget CTA',
+    defaultMessage: 'View all CVEs',
+  },
   complianceEmptyStateTitle: {
     id: 'complianceEmptyStateTitle',
     description: 'Compliance - empty state title',
