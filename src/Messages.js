@@ -186,7 +186,7 @@ export default defineMessages({
     id: 'cvesWidgetEmptyBody',
     description: 'CVEs widget empty state body',
     defaultMessage:
-      'No CVEs with Errata are impacting your systems. Learn how Vulnerability can help you understand security exposure.',
+      'CVEs with known exploits impacting your connected systems will appear here.',
   },
   complianceEmptyStateTitle: {
     id: 'complianceEmptyStateTitle',

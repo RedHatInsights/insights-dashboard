@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
-import { useIntl } from 'react-intl';
-import InsightsLink from '@redhat-cloud-services/frontend-components/InsightsLink/InsightsLink';
-import { usePermissions } from '@redhat-cloud-services/frontend-components-utilities/RBACHook/RBACHook';
-import { Button } from '@patternfly/react-core/dist/esm/components/Button';
+import React, { useState } from "react";
+import { useIntl } from "react-intl";
+import InsightsLink from "@redhat-cloud-services/frontend-components/InsightsLink/InsightsLink";
+import { usePermissions } from "@redhat-cloud-services/frontend-components-utilities/RBACHook/RBACHook";
+import { Button } from "@patternfly/react-core/dist/esm/components/Button";
 import {
   Tab,
   Tabs,
   TabTitleText,
-} from '@patternfly/react-core/dist/esm/components/Tabs';
-import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
-import { useFeatureFlag } from '../../Utilities/Hooks';
-import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
-import { useWidgetData } from './useWidgetData';
-import WidgetStates, { type WidgetUIState } from './WidgetStates';
-import messages from '../../Messages';
-import './CvesWidget.scss';
+} from "@patternfly/react-core/dist/esm/components/Tabs";
+import { VULNERABILITIES_FETCH_URL } from "../../AppConstants";
+import { useFeatureFlag } from "../../Utilities/Hooks";
+import { useVulnerabilityResultsReadKesselProbe } from "../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe";
+import { useWidgetData } from "./useWidgetData";
+import WidgetStates, { type WidgetUIState } from "./WidgetStates";
+import messages from "../../Messages";
+import "./CvesWidget.scss";
 
 interface CvesDashboardPayload {
   cves_total?: number;
@@ -22,7 +22,7 @@ interface CvesDashboardPayload {
   rules_cves_total?: number;
 }
 
-type CvesTabKey = 'known-exploits' | 'security-rules';
+type CvesTabKey = "known-exploits" | "security-rules";
 
 type CvesInsightsLinkProps = {
   to: string;
@@ -43,15 +43,11 @@ type LinkButtonProps = React.ComponentProps<typeof Button> & {
 const LinkButton = Button as unknown as (props: LinkButtonProps) => JSX.Element;
 
 const VULNERABILITY_READ_PERMISSIONS = [
-  'vulnerability:vulnerability_results:read',
+  "vulnerability:vulnerability_results:read",
 ];
 
-const KNOWN_EXPLOITS_PATH = '/cves?known_exploit=true&affecting=true';
-const SECURITY_RULES_PATH = '/cves?rule_presence=true&affecting=true';
-
-// TEMP: force a design state for local visual QA. Set back to null before commit.
-// 'empty' | 'error' | 'access-denied' | 'default' | 'loading' | null
-const FORCE_UI_STATE = 'error' as WidgetUIState | null;
+const KNOWN_EXPLOITS_PATH = "/cves?known_exploit=true&affecting=true";
+const SECURITY_RULES_PATH = "/cves?rule_presence=true&affecting=true";
 
 const TAB_CONFIG: Record<
   CvesTabKey,
@@ -61,12 +57,12 @@ const TAB_CONFIG: Record<
     cta: typeof messages.vulnerabilityCardKnownExploitsCTAText;
   }
 > = {
-  'known-exploits': {
+  "known-exploits": {
     path: KNOWN_EXPLOITS_PATH,
     description: messages.cvesWidgetKnownExploitsDescription,
     cta: messages.vulnerabilityCardKnownExploitsCTAText,
   },
-  'security-rules': {
+  "security-rules": {
     path: SECURITY_RULES_PATH,
     description: messages.cvesWidgetSecurityRulesDescription,
     cta: messages.cvesWidgetViewSecurityRules,
@@ -83,7 +79,7 @@ const CvesWidgetContent = ({
   isAccessLoading,
 }: CvesWidgetContentProps) => {
   const intl = useIntl();
-  const [activeTab, setActiveTab] = useState<CvesTabKey>('known-exploits');
+  const [activeTab, setActiveTab] = useState<CvesTabKey>("known-exploits");
 
   const { data, state, refetch } = useWidgetData(
     async (api) => {
@@ -104,22 +100,22 @@ const CvesWidgetContent = ({
   );
 
   const uiState: WidgetUIState =
-    FORCE_UI_STATE ??
-    (!hasAccess && !isAccessLoading ? 'access-denied' : state);
+    !hasAccess && !isAccessLoading ? "access-denied" : state;
 
   const tab = TAB_CONFIG[activeTab];
   const count =
-    activeTab === 'known-exploits'
+    activeTab === "known-exploits"
       ? (data?.knownExploits ?? 0)
       : (data?.securityRules ?? 0);
+  const showTabs = uiState === "default";
 
   return (
     <div className="insd-c-cves-widget pf-v6-u-h-100 pf-v6-u-display-flex pf-v6-u-flex-direction-column">
-      {uiState === 'loading' ? (
+      {uiState === "loading" ? (
         <WidgetStates state="loading" />
       ) : (
         <>
-          {uiState !== 'error' && (
+          {showTabs && (
             <Tabs
               isFilled
               className="insd-c-cves-widget__tabs pf-v6-u-flex-shrink-0"
@@ -153,6 +149,7 @@ const CvesWidgetContent = ({
               onRetry={refetch}
               emptyTitle={intl.formatMessage(messages.cvesWidgetEmptyTitle)}
               emptyBody={intl.formatMessage(messages.cvesWidgetEmptyBody)}
+              accessDeniedBody={null}
               emptyAction={
                 <LinkButton
                   variant="secondary"
@@ -173,15 +170,15 @@ const CvesWidgetContent = ({
                 <p className="pf-v6-u-font-size-sm pf-v6-u-mt-sm">
                   {intl.formatMessage(tab.description)}
                 </p>
-                  <LinkButton
-                    variant="secondary"
-                    component={CvesInsightsLink}
-                    app="vulnerability"
-                    to={tab.path}
-                    className="pf-v6-u-mt-md"
-                  >
-                    {intl.formatMessage(tab.cta)}
-                  </LinkButton>
+                <LinkButton
+                  variant="secondary"
+                  component={CvesInsightsLink}
+                  app="vulnerability"
+                  to={tab.path}
+                  className="pf-v6-u-mt-md"
+                >
+                  {intl.formatMessage(tab.cta)}
+                </LinkButton>
               </div>
             </WidgetStates>
           </div>
@@ -193,7 +190,7 @@ const CvesWidgetContent = ({
 
 const CvesWidgetWithRbac = () => {
   const { hasAccess, isLoading } = usePermissions(
-    'vulnerability',
+    "vulnerability",
     VULNERABILITY_READ_PERMISSIONS,
   );
 
@@ -204,14 +201,13 @@ const CvesWidgetWithRbac = () => {
 
 const CvesWidgetWithKessel = () => {
   const { hasAccess, isLoading } = useVulnerabilityResultsReadKesselProbe();
-
   return (
     <CvesWidgetContent hasAccess={hasAccess} isAccessLoading={isLoading} />
   );
 };
 
 const CvesWidget = () => {
-  const isKesselEnabled = useFeatureFlag('insights-dashboard.kessel_enabled');
+  const isKesselEnabled = useFeatureFlag("insights-dashboard.kessel_enabled");
 
   return isKesselEnabled ? <CvesWidgetWithKessel /> : <CvesWidgetWithRbac />;
 };

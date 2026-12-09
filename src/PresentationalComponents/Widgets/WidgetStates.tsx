@@ -23,6 +23,8 @@ export interface WidgetStatesProps {
   emptyTitle?: React.ReactNode;
   emptyBody?: React.ReactNode;
   emptyAction?: React.ReactNode;
+  /** Pass `null` to hide the default access-denied body. */
+  accessDeniedBody?: React.ReactNode | null;
   onRetry?: () => void;
 }
 
@@ -42,7 +44,12 @@ const ErrorStateIcon = (props: IconProps) => (
 
 const StateCtaRow = ({ children }: { children: React.ReactNode }) => (
   <FlexItem className="pf-v6-u-mt-auto">
-    <Flex gap={{ default: 'gapSm' }} justifyContent={{ default: 'justifyContentCenter' }}>{children}</Flex>
+    <Flex
+      gap={{ default: 'gapSm' }}
+      justifyContent={{ default: 'justifyContentCenter' }}
+    >
+      {children}
+    </Flex>
   </FlexItem>
 );
 
@@ -64,6 +71,7 @@ const WidgetStates = ({
   emptyTitle,
   emptyBody,
   emptyAction,
+  accessDeniedBody,
   onRetry,
 }: WidgetStatesProps) => {
   const intl = useIntl();
@@ -108,7 +116,7 @@ const WidgetStates = ({
     return (
       <div className="pf-v6-u-h-100 insd-c-widget-state">
         <Flex direction={{ default: 'column' }} className="pf-v6-u-h-100">
-        <FlexItem className="pf-v6-u-display-flex pf-v6-u-justify-content-center pf-v6-u-flex-1">
+          <FlexItem className="pf-v6-u-display-flex pf-v6-u-justify-content-center pf-v6-u-flex-1">
             <EmptyState
               variant={EmptyStateVariant.sm}
               status="danger"
@@ -145,9 +153,12 @@ const WidgetStates = ({
             )}
             headingLevel="h2"
           >
-            <EmptyStateBody>
-              {intl.formatMessage(messages.widgetStateAccessDeniedBody)}
-            </EmptyStateBody>
+            {accessDeniedBody !== null && (
+              <EmptyStateBody>
+                {accessDeniedBody ??
+                  intl.formatMessage(messages.widgetStateAccessDeniedBody)}
+              </EmptyStateBody>
+            )}
           </EmptyState>
         </FlexItem>
         <StateCtaRow>
