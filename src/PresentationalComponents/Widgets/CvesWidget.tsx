@@ -49,6 +49,10 @@ const VULNERABILITY_READ_PERMISSIONS = [
 const KNOWN_EXPLOITS_PATH = '/cves?known_exploit=true&affecting=true';
 const SECURITY_RULES_PATH = '/cves?rule_presence=true&affecting=true';
 
+// TEMP: force a design state for local visual QA. Set back to null before commit.
+// 'empty' | 'error' | 'access-denied' | 'default' | 'loading' | null
+const FORCE_UI_STATE = 'error' as WidgetUIState | null;
+
 const TAB_CONFIG: Record<
   CvesTabKey,
   {
@@ -100,7 +104,8 @@ const CvesWidgetContent = ({
   );
 
   const uiState: WidgetUIState =
-    !hasAccess && !isAccessLoading ? 'access-denied' : state;
+    FORCE_UI_STATE ??
+    (!hasAccess && !isAccessLoading ? 'access-denied' : state);
 
   const tab = TAB_CONFIG[activeTab];
   const count =
@@ -114,33 +119,35 @@ const CvesWidgetContent = ({
         <WidgetStates state="loading" />
       ) : (
         <>
-          <Tabs
-            isFilled
-            className="insd-c-cves-widget__tabs"
-            activeKey={activeTab}
-            onSelect={(_event, eventKey) =>
-              setActiveTab(eventKey as CvesTabKey)
-            }
-            aria-label={intl.formatMessage(messages.vulnerabilitiesTitle)}
-          >
-            <Tab
-              eventKey="known-exploits"
-              title={
-                <TabTitleText>
-                  {intl.formatMessage(messages.cvesWidgetKnownExploitsTab)}
-                </TabTitleText>
+          {uiState !== 'error' && (
+            <Tabs
+              isFilled
+              className="insd-c-cves-widget__tabs pf-v6-u-flex-shrink-0"
+              activeKey={activeTab}
+              onSelect={(_event, eventKey) =>
+                setActiveTab(eventKey as CvesTabKey)
               }
-            />
-            <Tab
-              eventKey="security-rules"
-              title={
-                <TabTitleText>
-                  {intl.formatMessage(messages.cvesWidgetSecurityRulesTab)}
-                </TabTitleText>
-              }
-            />
-          </Tabs>
-          <div className="insd-c-cves-widget__body pf-v6-u-p-md">
+              aria-label={intl.formatMessage(messages.vulnerabilitiesTitle)}
+            >
+              <Tab
+                eventKey="known-exploits"
+                title={
+                  <TabTitleText>
+                    {intl.formatMessage(messages.cvesWidgetKnownExploitsTab)}
+                  </TabTitleText>
+                }
+              />
+              <Tab
+                eventKey="security-rules"
+                title={
+                  <TabTitleText>
+                    {intl.formatMessage(messages.cvesWidgetSecurityRulesTab)}
+                  </TabTitleText>
+                }
+              />
+            </Tabs>
+          )}
+          <div className="pf-v6-u-flex-1 pf-v6-u-min-height pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-justify-content-center pf-v6-u-p-md">
             <WidgetStates
               state={uiState}
               onRetry={refetch}
@@ -160,22 +167,21 @@ const CvesWidgetContent = ({
               }
             >
               <div className="pf-v6-u-text-align-center">
-                <div className="insd-c-cves-widget__count pf-v6-u-font-weight-bold">
+                <div className="pf-v6-u-font-size-4xl pf-v6-u-font-weight-bold pf-v6-u-text-color-regular">
                   {intl.formatNumber(count)}
                 </div>
                 <p className="pf-v6-u-font-size-sm pf-v6-u-mt-sm">
                   {intl.formatMessage(tab.description)}
                 </p>
-                <div className="pf-v6-u-mt-md">
                   <LinkButton
                     variant="secondary"
                     component={CvesInsightsLink}
                     app="vulnerability"
                     to={tab.path}
+                    className="pf-v6-u-mt-md"
                   >
                     {intl.formatMessage(tab.cta)}
                   </LinkButton>
-                </div>
               </div>
             </WidgetStates>
           </div>

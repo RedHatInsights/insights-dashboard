@@ -231,6 +231,8 @@ describe('CvesWidget', () => {
       expect(screen.getByText('Something went wrong')).toBeVisible(),
     );
     expect(screen.getByRole('link', { name: 'Get help' })).toBeVisible();
-    expect(screen.getByRole('tab', { name: 'Known exploits' })).toBeVisible();
+    expect(
+      screen.queryByRole('tab', { name: 'Known exploits' }),
+    ).not.toBeInTheDocument();
   });
 });

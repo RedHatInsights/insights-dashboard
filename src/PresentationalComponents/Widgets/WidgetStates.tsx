@@ -42,7 +42,7 @@ const ErrorStateIcon = (props: IconProps) => (
 
 const StateCtaRow = ({ children }: { children: React.ReactNode }) => (
   <FlexItem className="pf-v6-u-mt-auto">
-    <Flex gap={{ default: 'gapSm' }}>{children}</Flex>
+    <Flex gap={{ default: 'gapSm' }} justifyContent={{ default: 'justifyContentCenter' }}>{children}</Flex>
   </FlexItem>
 );
 
@@ -108,7 +108,7 @@ const WidgetStates = ({
     return (
       <div className="pf-v6-u-h-100 insd-c-widget-state">
         <Flex direction={{ default: 'column' }} className="pf-v6-u-h-100">
-          <FlexItem>
+        <FlexItem className="pf-v6-u-display-flex pf-v6-u-justify-content-center pf-v6-u-flex-1">
             <EmptyState
               variant={EmptyStateVariant.sm}
               status="danger"
