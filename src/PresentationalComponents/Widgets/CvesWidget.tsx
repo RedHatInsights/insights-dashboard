@@ -11,10 +11,10 @@ import {
 import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
 import { useFeatureFlag } from '../../Utilities/Hooks';
 import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
-import { NumberData } from '../NumberData/NumberData';
 import { useWidgetData } from './useWidgetData';
 import WidgetStates, { type WidgetUIState } from './WidgetStates';
 import messages from '../../Messages';
+import './CvesWidget.scss';
 
 interface CvesDashboardPayload {
   cves_total?: number;
@@ -28,7 +28,6 @@ type CvesInsightsLinkProps = {
   to: string;
   app: string;
   className?: string;
-  'aria-label'?: string;
   children: React.ReactNode;
 };
 
@@ -56,20 +55,17 @@ const TAB_CONFIG: Record<
     path: string;
     description: typeof messages.cvesWidgetKnownExploitsDescription;
     cta: typeof messages.vulnerabilityCardKnownExploitsCTAText;
-    countAriaLabel: string;
   }
 > = {
   'known-exploits': {
     path: KNOWN_EXPLOITS_PATH,
     description: messages.cvesWidgetKnownExploitsDescription,
     cta: messages.vulnerabilityCardKnownExploitsCTAText,
-    countAriaLabel: 'Known exploits count',
   },
   'security-rules': {
     path: SECURITY_RULES_PATH,
     description: messages.cvesWidgetSecurityRulesDescription,
     cta: messages.cvesWidgetViewSecurityRules,
-    countAriaLabel: 'Security rules count',
   },
 };
 
@@ -113,12 +109,14 @@ const CvesWidgetContent = ({
       : (data?.securityRules ?? 0);
 
   return (
-    <div className="pf-v6-u-h-100 pf-v6-u-p-md pf-v6-u-display-flex pf-v6-u-flex-direction-column">
+    <div className="insd-c-cves-widget pf-v6-u-h-100 pf-v6-u-display-flex pf-v6-u-flex-direction-column">
       {uiState === 'loading' ? (
         <WidgetStates state="loading" />
       ) : (
         <>
           <Tabs
+            isFilled
+            className="insd-c-cves-widget__tabs"
             activeKey={activeTab}
             onSelect={(_event, eventKey) =>
               setActiveTab(eventKey as CvesTabKey)
@@ -142,7 +140,7 @@ const CvesWidgetContent = ({
               }
             />
           </Tabs>
-          <div className="pf-v6-u-flex-grow-1 pf-v6-u-min-height-0 pf-v6-u-pt-md">
+          <div className="insd-c-cves-widget__body pf-v6-u-p-md">
             <WidgetStates
               state={uiState}
               onRetry={refetch}
@@ -161,26 +159,14 @@ const CvesWidgetContent = ({
                 </LinkButton>
               }
             >
-              <div className="pf-v6-u-h-100 pf-v6-u-display-flex pf-v6-u-flex-direction-column">
-                <div>
-                  <div className="pf-v6-u-font-weight-bold">
-                    <CvesInsightsLink
-                      app="vulnerability"
-                      to={tab.path}
-                      aria-label={tab.countAriaLabel}
-                      className="pf-v6-u-color-100"
-                    >
-                      <NumberData
-                        data={intl.formatNumber(count)}
-                        dataSize="xl"
-                      />
-                    </CvesInsightsLink>
-                  </div>
-                  <p className="pf-v6-u-font-size-sm pf-v6-u-mt-sm">
-                    {intl.formatMessage(tab.description)}
-                  </p>
+              <div className="pf-v6-u-text-align-center">
+                <div className="insd-c-cves-widget__count pf-v6-u-font-weight-bold">
+                  {intl.formatNumber(count)}
                 </div>
-                <div className="pf-v6-u-mt-auto pf-v6-u-pt-md">
+                <p className="pf-v6-u-font-size-sm pf-v6-u-mt-sm">
+                  {intl.formatMessage(tab.description)}
+                </p>
+                <div className="pf-v6-u-mt-md">
                   <LinkButton
                     variant="secondary"
                     component={CvesInsightsLink}

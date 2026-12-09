@@ -124,12 +124,6 @@ describe('CvesWidget', () => {
     );
 
     expect(
-      screen.getByRole('link', { name: 'Known exploits count' }),
-    ).toHaveAttribute(
-      'href',
-      expect.stringContaining('known_exploit=true&affecting=true'),
-    );
-    expect(
       screen.getByRole('link', { name: 'View known exploits' }),
     ).toHaveAttribute(
       'href',
@@ -156,12 +150,6 @@ describe('CvesWidget', () => {
     expect(
       screen.getByText('CVEs with security rules impacting 1 or more systems'),
     ).toBeVisible();
-    expect(
-      screen.getByRole('link', { name: 'Security rules count' }),
-    ).toHaveAttribute(
-      'href',
-      expect.stringContaining('rule_presence=true&affecting=true'),
-    );
     expect(
       screen.getByRole('link', { name: 'View security rules' }),
     ).toHaveAttribute(
