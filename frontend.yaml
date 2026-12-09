@@ -45,8 +45,7 @@ objects:
             # right of the count; 4 rows x 56px + 3 x 10 = 254px tall.
             w: 2
             h: 4
-        # CVEs widget (Known exploits / Security rules tabs) — 1 grid
-        # column (372px design width) per the Q2 2026 Dashboard Rework.
+        # CVEs widget
         - scope: dashboard
           module: ./CvesWidget
           featureFlag: insights-dashboard.widget_revamp
