@@ -23,7 +23,6 @@ export interface WidgetStatesProps {
   emptyTitle?: React.ReactNode;
   emptyBody?: React.ReactNode;
   emptyAction?: React.ReactNode;
-  /** Pass `null` to hide the default access-denied body. */
   accessDeniedBody?: React.ReactNode | null;
   onRetry?: () => void;
 }

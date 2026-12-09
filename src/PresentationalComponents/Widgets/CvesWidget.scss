@@ -3,7 +3,6 @@
 }
 
 .insd-c-cves-widget__tabs {
-  // Figma uses link-blue for the active tab accent; PF default is brand red.
   --pf-v6-c-tabs__item--m-current__link--after--BorderColor: var(
     --pf-t--global--text--color--link--default
   );

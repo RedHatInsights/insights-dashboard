@@ -167,7 +167,7 @@ const CvesWidgetContent = ({
                 <div className="pf-v6-u-font-size-4xl pf-v6-u-font-weight-bold pf-v6-u-text-color-regular">
                   {intl.formatNumber(count)}
                 </div>
-                <p className="pf-v6-u-font-size-sm pf-v6-u-mt-sm">
+                <p className="pf-v6-u-font-size-sm">
                   {intl.formatMessage(tab.description)}
                 </p>
                 <LinkButton
