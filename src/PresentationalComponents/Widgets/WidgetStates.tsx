@@ -20,6 +20,7 @@ export type WidgetUIState = WidgetDataState | 'access-denied';
 export interface WidgetStatesProps {
   state: WidgetUIState;
   children?: React.ReactNode;
+  emptyTitle?: string;
   emptyBody?: React.ReactNode;
   emptyAction?: React.ReactNode;
   onRetry?: () => void;
@@ -60,6 +61,7 @@ const StateCtaLink = ({ href, label }: { href: string; label: string }) => (
 const WidgetStates = ({
   state,
   children,
+  emptyTitle,
   emptyBody,
   emptyAction,
   onRetry,
@@ -82,7 +84,9 @@ const WidgetStates = ({
     return (
       <EmptyState variant={EmptyStateVariant.sm} className="pf-v6-u-h-100">
         <EmptyStateHeader
-          titleText={intl.formatMessage(messages.widgetStateEmptyTitle)}
+          titleText={
+            emptyTitle ?? intl.formatMessage(messages.widgetStateEmptyTitle)
+          }
           headingLevel="h2"
         />
         <EmptyStateBody>
