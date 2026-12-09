@@ -128,7 +128,7 @@ const CvesWidgetContent = ({
               <Tab
                 eventKey="known-exploits"
                 title={
-                  <TabTitleText>
+                  <TabTitleText className="pf-v6-u-font-size-xs">
                     {intl.formatMessage(messages.cvesWidgetKnownExploitsTab)}
                   </TabTitleText>
                 }
@@ -136,7 +136,7 @@ const CvesWidgetContent = ({
               <Tab
                 eventKey="security-rules"
                 title={
-                  <TabTitleText>
+                  <TabTitleText className="pf-v6-u-font-size-xs">
                     {intl.formatMessage(messages.cvesWidgetSecurityRulesTab)}
                   </TabTitleText>
                 }
@@ -164,7 +164,7 @@ const CvesWidgetContent = ({
               }
             >
               <div className="pf-v6-u-text-align-center">
-                <div className="pf-v6-u-font-size-4xl pf-v6-u-font-weight-bold pf-v6-u-text-color-regular">
+                <div className="pf-v6-u-font-size-4xl pf-v6-u-font-weight-bold">
                   {intl.formatNumber(count)}
                 </div>
                 <p className="pf-v6-u-font-size-sm">
