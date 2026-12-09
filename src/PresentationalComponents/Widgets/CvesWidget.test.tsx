@@ -168,10 +168,14 @@ describe('CvesWidget', () => {
 
     await waitFor(() => expect(screen.getByText('No CVEs')).toBeVisible());
     expect(
-      screen.getByText(/No CVEs with Errata are impacting your systems/),
+      screen.getByText(
+        'CVEs with known exploits impacting your connected systems will appear here.',
+      ),
     ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Learn more' })).toBeVisible();
-    expect(screen.getByRole('tab', { name: 'Known exploits' })).toBeVisible();
+    expect(
+      screen.queryByRole('tab', { name: 'Known exploits' }),
+    ).not.toBeInTheDocument();
   });
 
   it('should render the access-denied state without fetching when RBAC denies access', async () => {

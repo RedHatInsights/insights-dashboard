@@ -188,6 +188,17 @@ export default defineMessages({
     defaultMessage:
       'CVEs with known exploits impacting your connected systems will appear here.',
   },
+  cvesSeverityWidgetEmptyBody: {
+    id: 'cvesSeverityWidgetEmptyBody',
+    description: 'CVEs by severity widget empty state body',
+    defaultMessage:
+      'CVEs with severity ratings impacting your connected systems will appear here.',
+  },
+  cvesSeverityWidgetViewAll: {
+    id: 'cvesSeverityWidgetViewAll',
+    description: 'CVEs by severity widget CTA',
+    defaultMessage: 'View all CVEs',
+  },
   complianceEmptyStateTitle: {
     id: 'complianceEmptyStateTitle',
     description: 'Compliance - empty state title',

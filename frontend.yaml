@@ -57,6 +57,18 @@ objects:
           defaults:
             w: 1
             h: 4
+        # CVEs by severity widget
+        - scope: dashboard
+          module: ./CvesSeverityWidget
+          featureFlag: insights-dashboard.widget_revamp
+          config:
+            title: CVEs by severity
+            headerLink:
+              title: View all
+              href: /insights/vulnerability/cves?affecting=true
+          defaults:
+            w: 1
+            h: 4
       # RHINENG-32999: starter base template for the widget revamp dashboard
       # (layoutType "dashboard-insightsDashboard"). Placeholder layout until
       # the real Day-0 default dashboard lands in RHINENG-33013 — uses the
