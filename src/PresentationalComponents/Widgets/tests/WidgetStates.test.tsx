@@ -108,7 +108,7 @@ describe('WidgetStates', () => {
     const cta = screen.getByRole('link', { name: 'Learn more' });
     expect(cta).toHaveAttribute(
       'href',
-      'https://docs.redhat.com/en/red-hat-insights',
+      'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/get_started-assembly_rbac',
     );
   });
 });

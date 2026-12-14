@@ -149,7 +149,7 @@ describe('CvesSeverityWidget', () => {
     );
     expect(screen.getByRole('link', { name: 'View all CVEs' })).toHaveAttribute(
       'href',
-      expect.stringContaining('affecting=true'),
+      expect.stringContaining('/insights/vulnerability/cves'),
     );
     expect(
       screen.queryByRole('link', { name: 'View all' }),
