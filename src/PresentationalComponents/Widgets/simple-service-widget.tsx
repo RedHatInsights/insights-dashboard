@@ -7,7 +7,7 @@ import { Content } from '@patternfly/react-core/dist/dynamic/components/Content'
 import ArrowRightIcon from '@patternfly/react-icons/dist/js/icons/arrow-right-icon';
 import ExternalLinkAltIcon from '@patternfly/react-icons/dist/js/icons/external-link-alt-icon';
 import { Link } from 'react-router-dom';
-import './simple-service-widget.scss';
+import './Widgets.scss';
 
 interface SimpleServiceWidgetProps {
   id: number;

@@ -18,11 +18,11 @@ import { IconInline } from '../IconInline/IconInline';
 import { NumberData } from '../NumberData/NumberData';
 import { useInventoryHostsReadKesselProbe } from '../../Utilities/hooks/useInventoryHostsReadKesselProbe';
 import { useInventoryViewsFeatureFlag } from '../../Utilities/hooks/useInventoryViewsFeatureFlag';
-import { useSelectedWorkspace } from './useSelectedWorkspace';
-import { useWidgetData } from './useWidgetData';
+import { useSelectedWorkspace } from './hooks/useSelectedWorkspace';
+import { useWidgetData } from './hooks/useWidgetData';
 import WidgetStates, { type WidgetUIState } from './WidgetStates';
 import messages from '../../Messages';
-import './InventoryWidget.scss';
+import './Widgets.scss';
 
 interface HostsCountPayload {
   total: number;

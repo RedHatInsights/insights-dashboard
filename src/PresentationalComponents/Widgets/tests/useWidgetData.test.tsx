@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import type { AxiosInstance } from 'axios';
-import { useWidgetData, type WidgetDataState } from './useWidgetData';
+import { useWidgetData, type WidgetDataState } from '../hooks/useWidgetData';
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/interceptors',
