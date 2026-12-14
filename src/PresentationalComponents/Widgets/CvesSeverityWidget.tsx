@@ -63,7 +63,6 @@ const SEVERITY_BUCKETS = [
     from: 8.0,
     to: 10.0,
     range: '8.0-10.0',
-    // Same palette as Vulnerability Shield / SeverityImpactIcon.
     color: colorList.danger,
     colorVar: 'var(--pf-t--global--icon--color--severity--critical--default)',
     label: messages.critical,
