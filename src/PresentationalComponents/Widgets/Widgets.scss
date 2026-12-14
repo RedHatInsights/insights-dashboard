@@ -12,7 +12,8 @@
 
 .insd-c-inventory-widget,
 .insd-c-cves-widget,
-.insd-c-cves-severity-widget {
+.insd-c-cves-severity-widget,
+.insd-c-roadmap-widget {
   overflow: hidden;
 }
 
@@ -35,5 +36,31 @@
     &:hover {
       text-decoration: underline;
     }
+  }
+}
+
+// Road Map widget (RHINENG-33009)
+.insd-c-roadmap-widget {
+  // min-width lets each stat column shrink below its content at narrow
+  // tile widths so the label wraps inside the column instead of the
+  // stat wrapping to a new row. Content centers horizontally per the
+  // Figma.
+  &__stat {
+    min-width: 0;
+    text-align: center;
+  }
+
+  &__count {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 40px;
+  }
+
+  &__icon--status {
+    color: var(--pf-t--color--red-orange--60);
+  }
+
+  &__icon--warning {
+    color: var(--pf-t--color--yellow--40);
   }
 }

@@ -42,6 +42,12 @@ export const INVENTORY_STALE_FETCH_URL = `${BASE_URL}${INVENTORY_BASE}/hosts?sta
 export const INVENTORY_WARNING_FETCH_URL = `${BASE_URL}${INVENTORY_BASE}/hosts?staleness=stale_warning&registered_with=puptoo&${INVENTORY_PER_PAGE}`;
 export const INVENTORY_ALL_SYSTEMS_VIEW_PARAM = 'view_id=all-systems';
 
+// Digital Roadmap Constants
+export const ROADMAP_UPCOMING_FETCH_URL = `${BASE_URL}/roadmap/v2/relevant/upcoming-changes`;
+export const ROADMAP_LEARN_MORE_URL =
+  'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/dynamically_creating_a_digital_roadmap_to_manage_rhel_systems/using-the-digital-roadmap-dashboard#upcoming-features';
+export const ROADMAP_PAGE_RELEVANT = '/roadmap?viewFilter=relevant';
+
 // Remediations App Constants
 const REMEDIATIONS_BASE = '/remediations/v1';
 export const REMEDIATIONS_FETCH = 'REMEDIATIONS_FETCH';
