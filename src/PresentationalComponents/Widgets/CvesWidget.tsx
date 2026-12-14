@@ -155,7 +155,7 @@ const CvesWidgetContent = ({
                   variant="secondary"
                   component={CvesInsightsLink}
                   app="vulnerability"
-                  to="/"
+                  to="https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/secure-assembly_vuln_overview"
                 >
                   {intl.formatMessage(
                     messages.widgetStateAccessDeniedLearnMore,

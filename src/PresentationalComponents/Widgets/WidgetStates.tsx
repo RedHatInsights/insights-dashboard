@@ -162,7 +162,7 @@ const WidgetStates = ({
         </FlexItem>
         <StateCtaRow>
           <StateCtaLink
-            href="https://docs.redhat.com/en/red-hat-insights"
+            href="https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/get_started-assembly_rbac"
             label={intl.formatMessage(
               messages.widgetStateAccessDeniedLearnMore,
             )}

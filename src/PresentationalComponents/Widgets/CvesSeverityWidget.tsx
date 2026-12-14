@@ -55,7 +55,7 @@ const VULNERABILITY_READ_PERMISSIONS = [
   'vulnerability:vulnerability_results:read',
 ];
 
-const VIEW_ALL_PATH = '/cves?affecting=true';
+const VIEW_ALL_PATH = '/cves';
 
 const SEVERITY_BUCKETS = [
   {

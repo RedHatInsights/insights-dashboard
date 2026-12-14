@@ -53,7 +53,7 @@ objects:
             title: CVEs
             headerLink:
               title: View all
-              href: /insights/vulnerability/cves?affecting=true
+              href: /insights/vulnerability/cves
           defaults:
             w: 1
             h: 4
@@ -65,7 +65,7 @@ objects:
             title: CVEs by severity
             headerLink:
               title: View all
-              href: /insights/vulnerability/cves?affecting=true
+              href: /insights/vulnerability/cves
           defaults:
             w: 1
             h: 4
