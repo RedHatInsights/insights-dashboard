@@ -1,15 +1,15 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { BrowserRouter } from 'react-router-dom';
 import { IntlProvider } from 'react-intl';
 import { useAxiosWithPlatformInterceptors } from '@redhat-cloud-services/frontend-components-utilities/interceptors';
 import { usePermissions } from '@redhat-cloud-services/frontend-components-utilities/RBACHook/RBACHook';
-import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
-import { useFeatureFlag } from '../../Utilities/Hooks';
-import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
-import CvesSeverityWidget from './CvesSeverityWidget';
-import messages from '../../Messages';
+import { VULNERABILITIES_FETCH_URL } from '../../../AppConstants';
+import { useFeatureFlag } from '../../../Utilities/Hooks';
+import { useVulnerabilityResultsReadKesselProbe } from '../../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
+import CvesWidget from '../CvesWidget';
+import messages from '../../../Messages';
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/interceptors',
@@ -28,21 +28,16 @@ jest.mock(
 );
 
 jest.mock(
-  '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe',
+  '../../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe',
   () => ({
     __esModule: true,
     useVulnerabilityResultsReadKesselProbe: jest.fn(),
   }),
 );
 
-jest.mock('../../Utilities/Hooks', () => ({
+jest.mock('../../../Utilities/Hooks', () => ({
   __esModule: true,
   useFeatureFlag: jest.fn(),
-}));
-
-jest.mock('../../ChartTemplates/PieChart/PieChartTemplate', () => ({
-  __esModule: true,
-  PieChart: () => <div data-testid="cves-severity-chart" />,
 }));
 
 jest.mock('@redhat-cloud-services/frontend-components/useChrome', () => ({
@@ -68,11 +63,8 @@ const mockUseFeatureFlag = useFeatureFlag as jest.Mock;
 
 const mockDashboard = (payload: {
   cves_total?: number;
-  cves_by_severity?: {
-    '8to10'?: { count?: number };
-    '4to7.9'?: { count?: number };
-    '0to3.9'?: { count?: number };
-  };
+  exploited_cves_count?: number;
+  rules_cves_total?: number;
 }) => {
   mockApi.get = jest.fn(() => Promise.resolve(payload));
 };
@@ -81,12 +73,12 @@ const renderWidget = () =>
   render(
     <BrowserRouter>
       <IntlProvider locale="en" messages={messages as never}>
-        <CvesSeverityWidget />
+        <CvesWidget />
       </IntlProvider>
     </BrowserRouter>,
   );
 
-describe('CvesSeverityWidget', () => {
+describe('CvesWidget', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockUseInterceptors.mockReturnValue(mockApi);
@@ -104,77 +96,86 @@ describe('CvesSeverityWidget', () => {
   it('should fetch the vulnerability dashboard through the platform axios instance', async () => {
     mockDashboard({
       cves_total: 3261,
-      cves_by_severity: {
-        '8to10': { count: 76 },
-        '4to7.9': { count: 1352 },
-        '0to3.9': { count: 1833 },
-      },
+      exploited_cves_count: 45,
+      rules_cves_total: 39,
     });
     renderWidget();
 
-    await waitFor(() => expect(screen.getByText('76')).toBeVisible());
+    await waitFor(() => expect(screen.getByText('45')).toBeVisible());
     expect(mockUseKesselProbe).not.toHaveBeenCalled();
     expect(mockApi.get).toHaveBeenCalledWith(VULNERABILITIES_FETCH_URL);
   });
 
-  it('should render severity buckets with filtered links and the view-all CTA', async () => {
+  it('should render the known exploits default state with filtered links', async () => {
     mockDashboard({
       cves_total: 3261,
-      cves_by_severity: {
-        '8to10': { count: 76 },
-        '4to7.9': { count: 1352 },
-        '0to3.9': { count: 1833 },
-      },
+      exploited_cves_count: 45,
+      rules_cves_total: 39,
     });
     renderWidget();
 
-    await waitFor(() =>
-      expect(screen.getByTestId('cves-severity-chart')).toBeVisible(),
+    await waitFor(() => expect(screen.getByText('45')).toBeVisible());
+    expect(
+      screen.getByText('CVEs with known exploits impacting 1 or more systems'),
+    ).toBeVisible();
+    expect(screen.getByRole('tab', { name: 'Known exploits' })).toHaveAttribute(
+      'aria-selected',
+      'true',
     );
-
-    expect(screen.getByText('Critical 8.0-10.0')).toBeVisible();
-    expect(screen.getByText('Important 4.0-7.9')).toBeVisible();
-    expect(screen.getByText('Moderate 0.0-3.9')).toBeVisible();
-    expect(screen.getByText('76')).toBeVisible();
-    expect(screen.getByText('1,352')).toBeVisible();
-    expect(screen.getByText('1,833')).toBeVisible();
 
     expect(
-      screen.getByRole('link', { name: 'Critical 8.0-10.0' }),
+      screen.getByRole('link', { name: 'View known exploits' }),
     ).toHaveAttribute(
       'href',
-      expect.stringContaining(
-        'cvss_from=8&cvss_to=10&advisory_available=true&affecting=true',
-      ),
+      expect.stringContaining('known_exploit=true&affecting=true'),
     );
-    expect(screen.getByRole('link', { name: 'View all CVEs' })).toHaveAttribute(
-      'href',
-      expect.stringContaining('affecting=true'),
-    );
+    // View all lives in the grid card header via frontend.yaml headerLink
     expect(
       screen.queryByRole('link', { name: 'View all' }),
     ).not.toBeInTheDocument();
   });
 
+  it('should switch to the security rules tab and update links', async () => {
+    mockDashboard({
+      cves_total: 3261,
+      exploited_cves_count: 45,
+      rules_cves_total: 39,
+    });
+    renderWidget();
+
+    await waitFor(() => expect(screen.getByText('45')).toBeVisible());
+    fireEvent.click(screen.getByRole('tab', { name: 'Security rules' }));
+
+    await waitFor(() => expect(screen.getByText('39')).toBeVisible());
+    expect(
+      screen.getByText('CVEs with security rules impacting 1 or more systems'),
+    ).toBeVisible();
+    expect(
+      screen.getByRole('link', { name: 'View security rules' }),
+    ).toHaveAttribute(
+      'href',
+      expect.stringContaining('rule_presence=true&affecting=true'),
+    );
+  });
+
   it('should render the empty state when there are no CVEs', async () => {
     mockDashboard({
       cves_total: 0,
-      cves_by_severity: {
-        '8to10': { count: 0 },
-        '4to7.9': { count: 0 },
-        '0to3.9': { count: 0 },
-      },
+      exploited_cves_count: 0,
+      rules_cves_total: 0,
     });
     renderWidget();
 
     await waitFor(() => expect(screen.getByText('No CVEs')).toBeVisible());
     expect(
       screen.getByText(
-        'CVEs with severity ratings impacting your connected systems will appear here.',
+        'CVEs with known exploits impacting your connected systems will appear here.',
       ),
     ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Learn more' })).toBeVisible();
-    expect(screen.queryByTestId('cves-severity-chart')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('tab', { name: 'Known exploits' }),
+    ).not.toBeInTheDocument();
   });
 
   it('should render the access-denied state without fetching when RBAC denies access', async () => {
@@ -189,7 +190,7 @@ describe('CvesSeverityWidget', () => {
         screen.getByText('Contact your administrator to access this service'),
       ).toBeVisible(),
     );
-    expect(screen.queryByText('View all CVEs')).not.toBeInTheDocument();
+    expect(screen.queryByText('View known exploits')).not.toBeInTheDocument();
     expect(mockApi.get).not.toHaveBeenCalled();
   });
 
@@ -219,7 +220,7 @@ describe('CvesSeverityWidget', () => {
     });
     renderWidget();
 
-    expect(screen.queryByText('View all CVEs')).not.toBeInTheDocument();
+    expect(screen.queryByText('View known exploits')).not.toBeInTheDocument();
     expect(
       screen.queryByText('Contact your administrator to access this service'),
     ).not.toBeInTheDocument();
@@ -234,6 +235,8 @@ describe('CvesSeverityWidget', () => {
       expect(screen.getByText('Something went wrong')).toBeVisible(),
     );
     expect(screen.getByRole('link', { name: 'Get help' })).toBeVisible();
-    expect(screen.queryByTestId('cves-severity-chart')).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('tab', { name: 'Known exploits' }),
+    ).not.toBeInTheDocument();
   });
 });

@@ -2,8 +2,8 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import '@testing-library/jest-dom';
-import WidgetStates from './WidgetStates';
-import messages from '../../Messages';
+import WidgetStates from '../WidgetStates';
+import messages from '../../../Messages';
 
 const renderStates = (ui: React.ReactElement) =>
   render(

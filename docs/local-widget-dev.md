@@ -34,7 +34,7 @@ Every widget is a **plain React component**:
 
 Use the shared scaffolding:
 
-- **`useWidgetData`** (`src/PresentationalComponents/Widgets/useWidgetData.ts`) —
+- **`useWidgetData`** (`src/PresentationalComponents/Widgets/hooks/useWidgetData.ts`) —
   fetches through the platform axios instance
   (`useAxiosWithPlatformInterceptors`) and returns a 4-state machine
   (`loading | default | empty | error`) plus `refetch()`, an optional
@@ -50,7 +50,7 @@ Use the shared scaffolding:
   `refetch`), and access-denied (lock + Learn more).
 
 ```tsx
-import { useWidgetData } from './useWidgetData';
+import { useWidgetData } from './hooks/useWidgetData';
 import WidgetStates from './WidgetStates';
 import { INVENTORY_TOTAL_FETCH_URL } from '../../AppConstants';
 
@@ -143,19 +143,21 @@ which follows the browser locale instead of the intl one).
 
 ## Styles
 
-Colocate a `.scss` file with the widget, named after the component
-(`InventoryWidget.scss`), with classes prefixed `insd-c-<widget>` and BEM
-elements (`insd-c-inventory-widget__count`). Style with PatternFly tokens
-(`--pf-t--global--...`), not hex values. The widget must never scroll —
-size content for the tile and let it wrap when narrowed.
+Add widget styles to the shared
+`src/PresentationalComponents/Widgets/Widgets.scss`. Use classes prefixed
+`insd-c-<widget>` and BEM elements (`insd-c-inventory-widget__count`).
+Style with PatternFly tokens (`--pf-t--global--...`), not hex values. The
+widget must never scroll — size content for the tile and let it wrap when
+narrowed.
 
 ## Testing your widget
 
-Colocate a `.test.tsx` with the widget. Mock only the platform edges (the
-interceptors, the RBAC/Kessel hooks, feature flags) and assert
-user-visible behavior: state text, link destinations, no-fetch-when-denied.
-See `InventoryWidget.test.tsx` for the reference patterns (including the
-Kessel-vs-RBAC precedence and access-loading cases).
+Put widget tests in `src/PresentationalComponents/Widgets/tests/`. Mock
+only the platform edges (the interceptors, the RBAC/Kessel hooks, feature
+flags) and assert user-visible behavior: state text, link destinations,
+no-fetch-when-denied. See `tests/InventoryWidget.test.tsx` for the
+reference patterns (including the Kessel-vs-RBAC precedence and
+access-loading cases).
 
 ## Workspace-aware widgets
 
@@ -164,8 +166,8 @@ The dashboard will be workspace-scoped
 ADR-089): chrome will propagate the selected workspace as a request
 header on every API call, scoping results backend-side — widgets need no
 changes for scoped data. To read the selection (e.g. to show a chip), use
-`useSelectedWorkspace` — currently a stub returning `undefined` until
-chrome ships its consumer API.
+`hooks/useSelectedWorkspace` — currently a stub returning `undefined`
+until chrome ships its consumer API.
 
 ## Registering a widget
 

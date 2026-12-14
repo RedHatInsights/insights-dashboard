@@ -11,12 +11,12 @@ import {
   INVENTORY_STALE_FETCH_URL,
   INVENTORY_TOTAL_FETCH_URL,
   INVENTORY_WARNING_FETCH_URL,
-} from '../../AppConstants';
-import { useFeatureFlag } from '../../Utilities/Hooks';
-import { useInventoryViewsFeatureFlag } from '../../Utilities/hooks/useInventoryViewsFeatureFlag';
-import { useInventoryHostsReadKesselProbe } from '../../Utilities/hooks/useInventoryHostsReadKesselProbe';
-import InventoryWidget from './InventoryWidget';
-import messages from '../../Messages';
+} from '../../../AppConstants';
+import { useFeatureFlag } from '../../../Utilities/Hooks';
+import { useInventoryViewsFeatureFlag } from '../../../Utilities/hooks/useInventoryViewsFeatureFlag';
+import { useInventoryHostsReadKesselProbe } from '../../../Utilities/hooks/useInventoryHostsReadKesselProbe';
+import InventoryWidget from '../InventoryWidget';
+import messages from '../../../Messages';
 
 jest.mock(
   '@redhat-cloud-services/frontend-components-utilities/interceptors',
@@ -26,7 +26,7 @@ jest.mock(
   }),
 );
 
-jest.mock('../../Utilities/hooks/useInventoryViewsFeatureFlag', () => ({
+jest.mock('../../../Utilities/hooks/useInventoryViewsFeatureFlag', () => ({
   __esModule: true,
   useInventoryViewsFeatureFlag: jest.fn(),
 }));
@@ -39,12 +39,15 @@ jest.mock(
   }),
 );
 
-jest.mock('../../Utilities/hooks/useInventoryHostsReadKesselProbe', () => ({
-  __esModule: true,
-  useInventoryHostsReadKesselProbe: jest.fn(),
-}));
+jest.mock(
+  '../../../Utilities/hooks/useInventoryHostsReadKesselProbe',
+  () => ({
+    __esModule: true,
+    useInventoryHostsReadKesselProbe: jest.fn(),
+  }),
+);
 
-jest.mock('../../Utilities/Hooks', () => ({
+jest.mock('../../../Utilities/Hooks', () => ({
   __esModule: true,
   useFeatureFlag: jest.fn(),
 }));

@@ -1,0 +1,39 @@
+.insd-c-widget-state {
+  .pf-v6-c-empty-state {
+    --pf-v6-c-empty-state--PaddingBlockStart: 0;
+    --pf-v6-c-empty-state--PaddingBlockEnd: 0;
+    --pf-v6-c-empty-state--PaddingInlineStart: 0;
+    --pf-v6-c-empty-state--PaddingInlineEnd: 0;
+    --pf-v6-c-empty-state__icon--FontSize: var(--pf-t--global--icon--size--xl);
+    --pf-v6-c-empty-state__icon--MarginBlockEnd: var(--pf-t--global--spacer--sm);
+    --pf-v6-c-empty-state__body--MarginBlockStart: var(--pf-t--global--spacer--sm);
+  }
+}
+
+.insd-c-inventory-widget,
+.insd-c-cves-widget,
+.insd-c-cves-severity-widget {
+  overflow: hidden;
+}
+
+.insd-c-cves-widget__tabs {
+  --pf-v6-c-tabs__item--m-current__link--after--BorderColor: var(
+    --pf-t--global--text--color--link--default
+  );
+  --pf-v6-c-tabs__item--PaddingBlockStart: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingBlockEnd: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingInlineStart: var(--pf-t--global--spacer--xs);
+  --pf-v6-c-tabs__item--PaddingInlineEnd: var(--pf-t--global--spacer--xs);
+}
+
+.landing-rhel,
+[class*='landing-landing-./RhelWidget'] {
+  display: flex;
+  overflow: hidden;
+  a {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

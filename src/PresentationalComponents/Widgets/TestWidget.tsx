@@ -1,7 +1,7 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import { INVENTORY_TOTAL_FETCH_URL } from '../../AppConstants';
-import { useWidgetData } from './useWidgetData';
+import { useWidgetData } from './hooks/useWidgetData';
 import WidgetStates from './WidgetStates';
 import messages from '../../Messages';
 

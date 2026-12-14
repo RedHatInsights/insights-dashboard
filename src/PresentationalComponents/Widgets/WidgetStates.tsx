@@ -12,8 +12,8 @@ import { LockIcon } from '@patternfly/react-icons';
 import RhUiErrorFillIcon from '@patternfly/react-icons/dist/js/icons/rh-ui-error-fill-icon';
 import { useIntl } from 'react-intl';
 import messages from '../../Messages';
-import type { WidgetDataState } from './useWidgetData';
-import './WidgetStates.scss';
+import type { WidgetDataState } from './hooks/useWidgetData';
+import './Widgets.scss';
 
 export type WidgetUIState = WidgetDataState | 'access-denied';
 

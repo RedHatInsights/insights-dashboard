@@ -11,10 +11,10 @@ import {
 import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
 import { useFeatureFlag } from '../../Utilities/Hooks';
 import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
-import { useWidgetData } from './useWidgetData';
+import { useWidgetData } from './hooks/useWidgetData';
 import WidgetStates, { type WidgetUIState } from './WidgetStates';
 import messages from '../../Messages';
-import './CvesWidget.scss';
+import './Widgets.scss';
 
 interface CvesDashboardPayload {
   cves_total?: number;
