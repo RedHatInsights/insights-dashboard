@@ -39,13 +39,10 @@ jest.mock(
   }),
 );
 
-jest.mock(
-  '../../../Utilities/hooks/useInventoryHostsReadKesselProbe',
-  () => ({
-    __esModule: true,
-    useInventoryHostsReadKesselProbe: jest.fn(),
-  }),
-);
+jest.mock('../../../Utilities/hooks/useInventoryHostsReadKesselProbe', () => ({
+  __esModule: true,
+  useInventoryHostsReadKesselProbe: jest.fn(),
+}));
 
 jest.mock('../../../Utilities/Hooks', () => ({
   __esModule: true,
