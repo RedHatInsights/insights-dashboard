@@ -24,6 +24,12 @@ export const ADVISOR_STATS_SYSTEMS_FETCH_URL = `${BASE_URL}${ADV_BASE}/stats/sys
 export const ADVISOR_STATS_SYSTEMS_FETCH = 'ADVISOR_STATS_SYSTEMS_FETCH';
 export const ADVISOR_INCIDENTS_FETCH = 'ADVISOR_INCIDENTS_FETCH';
 export const ADVISOR_INCIDENTS_FETCH_URL = `${BASE_URL}/insights/v1/rule/?impacting=true&limit=1&incident=true`;
+export const ADVISOR_CRITICAL_RECOMMENDATIONS_LIMIT = 2;
+export const ADVISOR_CRITICAL_RECOMMENDATIONS_FETCH_URL = `${BASE_URL}${ADV_BASE}/rule/?impacting=true&reports_shown=true&total_risk=4&sort=-impacted_count&offset=0&limit=${ADVISOR_CRITICAL_RECOMMENDATIONS_LIMIT}`;
+export const ADVISOR_CRITICAL_RECOMMENDATIONS_VIEW_ALL_PATH =
+  '/recommendations?sort=-total_risk&total_risk=4&reports_shown=true&impacting=true&offset=0&limit=10';
+export const ADVISOR_LEARN_MORE_URL =
+  'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html-single/assessing_rhel_configuration_issues_by_using_the_red_hat_lightspeed_advisor_service/index';
 
 // Patchman App Constants
 export const PATCHMAN_ID = 'patch';
