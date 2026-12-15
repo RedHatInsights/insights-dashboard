@@ -74,12 +74,13 @@ const CriticalRecommendationsWidgetContent = ({
       );
     },
     {
-      enabled: false, // TEMP: force empty preview
+      enabled: hasAccess && !isAccessLoading,
       isEmpty: (result) => result.length === 0,
     },
   );
 
-  const uiState: WidgetUIState = 'empty'; // TEMP: force empty preview
+  const uiState: WidgetUIState =
+    !hasAccess && !isAccessLoading ? 'access-denied' : state;
 
   return (
     <div className="insd-c-critical-recommendations-widget pf-v6-u-h-100 pf-v6-u-p-md">

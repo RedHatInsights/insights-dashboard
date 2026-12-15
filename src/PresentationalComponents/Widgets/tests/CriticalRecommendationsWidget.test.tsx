@@ -73,7 +73,9 @@ describe('CriticalRecommendationsWidget', () => {
     renderWidget();
 
     await waitFor(() =>
-      expect(screen.getByRole('link', { name: RULE.description })).toBeVisible(),
+      expect(
+        screen.getByRole('link', { name: RULE.description }),
+      ).toBeVisible(),
     );
 
     expect(mockApi.get).toHaveBeenCalledWith(
