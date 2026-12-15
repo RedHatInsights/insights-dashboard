@@ -382,11 +382,6 @@ export default defineMessages({
     defaultMessage:
       'View the latest updates on upcoming Red Hat Enterprise Linux features, tailored to your systems. Add systems to Inventory to view only upcoming features relevant to your organization.',
   },
-  roadMapWidgetLearnMore: {
-    id: 'roadMapWidgetLearnMore',
-    description: 'Road Map widget - Day 0 learn more CTA label',
-    defaultMessage: 'Learn more',
-  },
   criticalRecommendationsWidgetSystemsImpacted: {
     id: 'criticalRecommendationsWidgetSystemsImpacted',
     description:
