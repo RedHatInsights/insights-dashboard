@@ -216,6 +216,10 @@ module.exports = {
         __dirname,
         './src/PresentationalComponents/Widgets/CriticalRecommendationsWidget.tsx',
       ),
+      './UpdateCoreRpmWidget': resolve(
+        __dirname,
+        './src/PresentationalComponents/Widgets/UpdateCoreRpmWidget.tsx',
+      ),
     },
   },
   frontendCRDPath: 'frontend.yaml',
