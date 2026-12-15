@@ -81,6 +81,18 @@ objects:
           defaults:
             w: 1
             h: 4
+        # Patches widget
+        - scope: dashboard
+          module: ./PatchesWidget
+          featureFlag: insights-dashboard.widget_revamp
+          config:
+            title: Patches
+            headerLink:
+              href: /insights/patch/advisories
+              title: View all
+          defaults:
+            w: 1
+            h: 4
       # RHINENG-32999: starter base template for the widget revamp dashboard
       # (layoutType "dashboard-insightsDashboard"). Placeholder layout until
       # the real Day-0 default dashboard lands in RHINENG-33013 — uses the
@@ -94,17 +106,21 @@ objects:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
               - { w: 1, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
               - { w: 1, h: 4, cx: 0, cy: 8, i: 'dashboard-./RoadMapWidget' }
+              - { w: 1, h: 4, cx: 0, cy: 12, i: 'dashboard-./PatchesWidget' }
             md:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
               - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
+              - { w: 1, h: 4, cx: 0, cy: 8, i: 'dashboard-./PatchesWidget' }
             lg:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
               - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
+              - { w: 1, h: 4, cx: 2, cy: 0, i: 'dashboard-./PatchesWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
             xl:
               - { w: 1, h: 4, cx: 0, cy: 0, i: 'landing-./RhelWidget' }
               - { w: 1, h: 4, cx: 1, cy: 0, i: 'dashboard-./RoadMapWidget' }
+              - { w: 1, h: 4, cx: 2, cy: 0, i: 'dashboard-./PatchesWidget' }
               - { w: 2, h: 4, cx: 0, cy: 4, i: 'dashboard-./InventoryWidget' }
       searchEntries:
         - id: dashboard-insights
