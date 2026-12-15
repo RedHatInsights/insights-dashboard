@@ -8,7 +8,10 @@ import {
   Tabs,
   TabTitleText,
 } from '@patternfly/react-core/dist/esm/components/Tabs';
-import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
+import {
+  CVES_LEARN_MORE_URL,
+  VULNERABILITIES_FETCH_URL,
+} from '../../AppConstants';
 import { useFeatureFlag } from '../../Utilities/Hooks';
 import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
 import { useWidgetData } from './hooks/useWidgetData';
@@ -150,18 +153,7 @@ const CvesWidgetContent = ({
               emptyTitle={intl.formatMessage(messages.cvesWidgetEmptyTitle)}
               emptyBody={intl.formatMessage(messages.cvesWidgetEmptyBody)}
               accessDeniedBody={null}
-              emptyAction={
-                <LinkButton
-                  variant="secondary"
-                  component={CvesInsightsLink}
-                  app="vulnerability"
-                  to="https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/secure-assembly_vuln_overview"
-                >
-                  {intl.formatMessage(
-                    messages.widgetStateAccessDeniedLearnMore,
-                  )}
-                </LinkButton>
-              }
+              emptyLearnMoreHref={CVES_LEARN_MORE_URL}
             >
               <div className="pf-v6-u-text-align-center">
                 <div className="pf-v6-u-font-size-4xl pf-v6-u-font-weight-bold">

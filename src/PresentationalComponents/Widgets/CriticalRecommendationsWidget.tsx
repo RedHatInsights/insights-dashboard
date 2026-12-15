@@ -74,13 +74,12 @@ const CriticalRecommendationsWidgetContent = ({
       );
     },
     {
-      enabled: hasAccess && !isAccessLoading,
+      enabled: false, // TEMP: force empty preview
       isEmpty: (result) => result.length === 0,
     },
   );
 
-  const uiState: WidgetUIState =
-    !hasAccess && !isAccessLoading ? 'access-denied' : state;
+  const uiState: WidgetUIState = 'empty'; // TEMP: force empty preview
 
   return (
     <div className="insd-c-critical-recommendations-widget pf-v6-u-h-100 pf-v6-u-p-md">
@@ -94,17 +93,7 @@ const CriticalRecommendationsWidgetContent = ({
           messages.criticalRecommendationsWidgetEmptyBody,
         )}
         accessDeniedBody={null}
-        emptyAction={
-          <Button
-            variant="secondary"
-            component="a"
-            href={ADVISOR_LEARN_MORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {intl.formatMessage(messages.widgetStateAccessDeniedLearnMore)}
-          </Button>
-        }
+        emptyLearnMoreHref={ADVISOR_LEARN_MORE_URL}
       >
         <Flex direction={{ default: 'column' }} className="pf-v6-u-h-100">
           <FlexItem flex={{ default: 'flex_1' }}>

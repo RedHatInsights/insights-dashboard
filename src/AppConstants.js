@@ -15,6 +15,8 @@ export const COMPLIANCE_FETCH_URL = `${BASE_URL}/compliance/v2/reports?filter=wi
 const VULN_BASE = '/vulnerability/v1';
 export const VULNERABILITIES_FETCH = 'VULNERABILITIES_FETCH';
 export const VULNERABILITIES_FETCH_URL = `${BASE_URL}${VULN_BASE}/dashboard`;
+export const CVES_LEARN_MORE_URL =
+  'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/secure-assembly_vuln_overview';
 
 // Advisor App Constants
 const ADV_BASE = '/insights/v1';
