@@ -405,6 +405,39 @@ export default defineMessages({
     defaultMessage:
       'Advisor recommendations for maintaining the health of your RHEL systems will appear here.',
   },
+  updateCoreRpmWidgetDescription: {
+    id: 'updateCoreRpmWidgetDescription',
+    description: 'Update Core RPM widget - body copy',
+    defaultMessage:
+      'In order to use Red Hat Lightspeed, you must update the Core RPM package on your systems.',
+  },
+  updateCoreRpmWidgetPackageLink: {
+    id: 'updateCoreRpmWidgetPackageLink',
+    description: 'Update Core RPM widget - package recommendation link label',
+    defaultMessage: 'Update Red Hat Lightspeed Core RPM',
+  },
+  updateCoreRpmWidgetSystemsImpacted: {
+    id: 'updateCoreRpmWidgetSystemsImpacted',
+    description: 'Update Core RPM widget - systems impacted count',
+    defaultMessage:
+      '{count, plural, one {# system impacted} other {# systems impacted}}',
+  },
+  updateCoreRpmWidgetViewAffected: {
+    id: 'updateCoreRpmWidgetViewAffected',
+    description: 'Update Core RPM widget - view affected systems CTA',
+    defaultMessage: 'View affected systems',
+  },
+  updateCoreRpmWidgetEmptyTitle: {
+    id: 'updateCoreRpmWidgetEmptyTitle',
+    description: 'Update Core RPM widget - empty state title',
+    defaultMessage: 'No updates needed',
+  },
+  updateCoreRpmWidgetEmptyBody: {
+    id: 'updateCoreRpmWidgetEmptyBody',
+    description: 'Update Core RPM widget - empty state body',
+    defaultMessage:
+      'Systems that need an insights-core RPM update will appear here.',
+  },
   remediationsTotal: {
     id: 'remediationsTotal',
     description: 'Remediations - remediations total',

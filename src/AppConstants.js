@@ -40,6 +40,12 @@ export const PATCHMAN_SYSTEMS_FETCH_URL = `${BASE_URL}/${PATCHMAN_ID}/${PATCHMAN
 export const PATCHMAN_SYSTEMS_FETCH = 'PATCHMAN_SYSTEMS_FETCH';
 export const PATCHMAN_ADVISORIES_FETCH_URL = `${BASE_URL}/${PATCHMAN_ID}/${PATCHMAN_VER}/advisories/?limit=1`;
 export const PATCHMAN_ADVISORIES_FETCH = 'PATCHMAN_ADVISORIES_FETCH';
+// Update Core RPM widget — systems that can update insights-core
+export const PATCH_INSIGHTS_CORE_PACKAGE = 'insights-core';
+export const PATCH_INSIGHTS_CORE_PACKAGE_FETCH_URL = `${BASE_URL}/${PATCHMAN_ID}/${PATCHMAN_VER}/packages/${PATCH_INSIGHTS_CORE_PACKAGE}`;
+export const PATCH_INSIGHTS_CORE_PACKAGE_PATH = `/packages/${PATCH_INSIGHTS_CORE_PACKAGE}`;
+export const UPDATE_CORE_RPM_LEARN_MORE_URL =
+  'https://www.redhat.com/en/blog/insights-client-updates-rhel-package-management';
 
 // Inventory Constants
 export const INVENTORY_BASE = '/inventory/v1';

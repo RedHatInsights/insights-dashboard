@@ -15,7 +15,8 @@
 .insd-c-cves-severity-widget,
 .insd-c-roadmap-widget,
 .insd-c-patches-widget,
-.insd-c-critical-recommendations-widget {
+.insd-c-critical-recommendations-widget,
+.insd-c-update-core-rpm-widget {
   overflow: hidden;
 }
 
@@ -110,5 +111,39 @@
 
   &__impact {
     margin-block-start: var(--pf-t--global--spacer--xs);
+  }
+}
+
+.insd-c-update-core-rpm-widget {
+  &__description {
+    margin-block: 0 var(--pf-t--global--spacer--md);
+    font-size: var(--pf-t--global--font--size--sm);
+  }
+
+  &__package-icon {
+    --pf-v6-c-icon__content--Color: var(
+      --pf-t--global--icon--color--severity--critical--default
+    );
+  }
+
+  &__cta.pf-v6-c-button {
+    --pf-v6-c-button--Color: var(
+      --pf-t--global--text--color--status--on-danger--default
+    );
+    --pf-v6-c-button--BackgroundColor: var(
+      --pf-t--global--color--status--danger--100
+    );
+    --pf-v6-c-button--BorderColor: var(
+      --pf-t--global--color--status--danger--100
+    );
+    --pf-v6-c-button--hover--Color: var(
+      --pf-t--global--text--color--status--on-danger--hover
+    );
+    --pf-v6-c-button--hover--BackgroundColor: var(
+      --pf-t--global--color--status--danger--200
+    );
+    --pf-v6-c-button--hover--BorderColor: var(
+      --pf-t--global--color--status--danger--200
+    );
   }
 }
