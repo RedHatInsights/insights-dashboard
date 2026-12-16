@@ -121,19 +121,29 @@
   }
 
   &__package-icon {
-    margin-block-start: var(--pf-t--global--spacer--xs);
-    color: var(--pf-t--global--icon--color--brand--default);
-    flex-shrink: 0;
+    --pf-v6-c-icon__content--Color: var(
+      --pf-t--global--icon--color--severity--critical--default
+    );
   }
 
-  &__package-link {
-    display: block;
-    font-size: var(--pf-t--global--font--size--sm);
-    line-height: var(--pf-t--global--font--line-height--body);
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
+  &__cta.pf-v6-c-button {
+    --pf-v6-c-button--Color: var(
+      --pf-t--global--text--color--status--on-danger--default
+    );
+    --pf-v6-c-button--BackgroundColor: var(
+      --pf-t--global--color--status--danger--100
+    );
+    --pf-v6-c-button--BorderColor: var(
+      --pf-t--global--color--status--danger--100
+    );
+    --pf-v6-c-button--hover--Color: var(
+      --pf-t--global--text--color--status--on-danger--hover
+    );
+    --pf-v6-c-button--hover--BackgroundColor: var(
+      --pf-t--global--color--status--danger--200
+    );
+    --pf-v6-c-button--hover--BorderColor: var(
+      --pf-t--global--color--status--danger--200
+    );
   }
 }
