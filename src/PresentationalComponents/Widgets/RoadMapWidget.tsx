@@ -191,17 +191,7 @@ const RoadMapWidget = () => {
         state={isBodyLoading ? 'default' : uiState}
         emptyTitle={intl.formatMessage(messages.roadMapWidgetDayZeroTitle)}
         emptyBody={intl.formatMessage(messages.roadMapWidgetDayZeroBody)}
-        emptyAction={
-          <Button
-            variant="secondary"
-            component="a"
-            href={ROADMAP_LEARN_MORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {intl.formatMessage(messages.roadMapWidgetLearnMore)}
-          </Button>
-        }
+        emptyLearnMoreHref={ROADMAP_LEARN_MORE_URL}
         onRetry={refetch}
       >
         <Flex direction={{ default: 'column' }} className="pf-v6-u-h-100">

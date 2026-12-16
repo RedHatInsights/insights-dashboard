@@ -14,7 +14,8 @@
 .insd-c-cves-widget,
 .insd-c-cves-severity-widget,
 .insd-c-roadmap-widget,
-.insd-c-patches-widget {
+.insd-c-patches-widget,
+.insd-c-critical-recommendations-widget {
   overflow: hidden;
 }
 
@@ -40,12 +41,7 @@
   }
 }
 
-// Road Map widget (RHINENG-33009)
 .insd-c-roadmap-widget {
-  // min-width lets each stat column shrink below its content at narrow
-  // tile widths so the label wraps inside the column instead of the
-  // stat wrapping to a new row. Content centers horizontally per the
-  // Figma.
   &__stat {
     min-width: 0;
     text-align: center;
@@ -91,5 +87,28 @@
     background-color: var(
       --insd-c-patches-widget__legend-dot--BackgroundColor
     );
+  }
+}
+
+.insd-c-critical-recommendations-widget {
+  &__icon {
+    margin-block-start: var(--pf-t--global--spacer--xs);
+    color: var(--pf-t--global--icon--color--severity--critical--default);
+    flex-shrink: 0;
+  }
+
+  &__link {
+    display: block;
+    font-size: var(--pf-t--global--font--size--sm);
+    line-height: var(--pf-t--global--font--line-height--body);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__impact {
+    margin-block-start: var(--pf-t--global--spacer--xs);
   }
 }

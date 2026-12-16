@@ -7,8 +7,9 @@ import {
 } from '@patternfly/react-core/dist/esm/components/EmptyState';
 import { EmptyStateHeader } from '@patternfly/react-core/dist/esm/components/EmptyState/EmptyStateHeader';
 import { Button } from '@patternfly/react-core/dist/esm/components/Button';
+import { Icon } from '@patternfly/react-core/dist/esm/components/Icon';
 import { Flex, FlexItem } from '@patternfly/react-core/dist/esm/layouts';
-import { LockIcon } from '@patternfly/react-icons';
+import { ExternalLinkAltIcon, LockIcon } from '@patternfly/react-icons';
 import RhUiErrorFillIcon from '@patternfly/react-icons/dist/js/icons/rh-ui-error-fill-icon';
 import { useIntl } from 'react-intl';
 import messages from '../../Messages';
@@ -23,6 +24,7 @@ export interface WidgetStatesProps {
   emptyTitle?: React.ReactNode;
   emptyBody?: React.ReactNode;
   emptyAction?: React.ReactNode;
+  emptyLearnMoreHref?: string;
   accessDeniedBody?: React.ReactNode | null;
   onRetry?: () => void;
 }
@@ -52,13 +54,29 @@ const StateCtaRow = ({ children }: { children: React.ReactNode }) => (
   </FlexItem>
 );
 
-const StateCtaLink = ({ href, label }: { href: string; label: string }) => (
+const StateCtaLink = ({
+  href,
+  label,
+  isExternal = false,
+}: {
+  href: string;
+  label: string;
+  isExternal?: boolean;
+}) => (
   <Button
     variant="secondary"
     component="a"
     href={href}
     target="_blank"
     rel="noopener noreferrer"
+    icon={
+      isExternal ? (
+        <Icon isInline>
+          <ExternalLinkAltIcon />
+        </Icon>
+      ) : undefined
+    }
+    iconPosition={isExternal ? 'end' : undefined}
   >
     {label}
   </Button>
@@ -70,6 +88,7 @@ const WidgetStates = ({
   emptyTitle,
   emptyBody,
   emptyAction,
+  emptyLearnMoreHref,
   accessDeniedBody,
   onRetry,
 }: WidgetStatesProps) => {
@@ -88,6 +107,16 @@ const WidgetStates = ({
   }
 
   if (state === 'empty') {
+    const emptyCta =
+      emptyAction ??
+      (emptyLearnMoreHref ? (
+        <StateCtaLink
+          href={emptyLearnMoreHref}
+          label={intl.formatMessage(messages.widgetStateAccessDeniedLearnMore)}
+          isExternal
+        />
+      ) : null);
+
     return (
       <div className="pf-v6-u-h-100 insd-c-widget-state">
         <Flex direction={{ default: 'column' }} className="pf-v6-u-h-100">
@@ -105,7 +134,7 @@ const WidgetStates = ({
               </EmptyStateBody>
             </EmptyState>
           </FlexItem>
-          {emptyAction && <StateCtaRow>{emptyAction}</StateCtaRow>}
+          {emptyCta && <StateCtaRow>{emptyCta}</StateCtaRow>}
         </Flex>
       </div>
     );

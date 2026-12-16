@@ -11,7 +11,10 @@ import {
   SeverityModerateIcon,
 } from '@patternfly/react-icons';
 import { colorList } from '@redhat-cloud-services/frontend-components/Shield/consts';
-import { VULNERABILITIES_FETCH_URL } from '../../AppConstants';
+import {
+  CVES_LEARN_MORE_URL,
+  VULNERABILITIES_FETCH_URL,
+} from '../../AppConstants';
 import { useFeatureFlag } from '../../Utilities/Hooks';
 import { useVulnerabilityResultsReadKesselProbe } from '../../Utilities/hooks/useVulnerabilityResultsReadKesselProbe';
 import { PieChart } from '../../ChartTemplates/PieChart/PieChartTemplate';
@@ -148,16 +151,7 @@ const CvesSeverityWidgetContent = ({
             emptyTitle={intl.formatMessage(messages.cvesWidgetEmptyTitle)}
             emptyBody={intl.formatMessage(messages.cvesSeverityWidgetEmptyBody)}
             accessDeniedBody={null}
-            emptyAction={
-              <LinkButton
-                variant="secondary"
-                component={CvesInsightsLink}
-                app="vulnerability"
-                to="https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/secure-assembly_vuln_overview"
-              >
-                {intl.formatMessage(messages.widgetStateAccessDeniedLearnMore)}
-              </LinkButton>
-            }
+            emptyLearnMoreHref={CVES_LEARN_MORE_URL}
           >
             <Flex
               direction={{ default: 'column' }}

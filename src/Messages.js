@@ -382,10 +382,28 @@ export default defineMessages({
     defaultMessage:
       'View the latest updates on upcoming Red Hat Enterprise Linux features, tailored to your systems. Add systems to Inventory to view only upcoming features relevant to your organization.',
   },
-  roadMapWidgetLearnMore: {
-    id: 'roadMapWidgetLearnMore',
-    description: 'Road Map widget - Day 0 learn more CTA label',
-    defaultMessage: 'Learn more',
+  criticalRecommendationsWidgetSystemsImpacted: {
+    id: 'criticalRecommendationsWidgetSystemsImpacted',
+    description:
+      'Critical Recommendations widget - impacted systems count under a recommendation',
+    defaultMessage:
+      '{count, plural, one {# system impacted} other {# systems impacted}}',
+  },
+  criticalRecommendationsWidgetViewAll: {
+    id: 'criticalRecommendationsWidgetViewAll',
+    description: 'Critical Recommendations widget - view all CTA label',
+    defaultMessage: 'View all recommendations',
+  },
+  criticalRecommendationsWidgetEmptyTitle: {
+    id: 'criticalRecommendationsWidgetEmptyTitle',
+    description: 'Critical Recommendations widget - empty state title',
+    defaultMessage: 'No Recommendations',
+  },
+  criticalRecommendationsWidgetEmptyBody: {
+    id: 'criticalRecommendationsWidgetEmptyBody',
+    description: 'Critical Recommendations widget - empty state body',
+    defaultMessage:
+      'Advisor recommendations for maintaining the health of your RHEL systems will appear here.',
   },
   remediationsTotal: {
     id: 'remediationsTotal',

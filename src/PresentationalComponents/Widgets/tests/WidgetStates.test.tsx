@@ -68,6 +68,19 @@ describe('WidgetStates', () => {
     ).toBeVisible();
   });
 
+  it('should render empty Learn more from emptyLearnMoreHref with an external-link icon', () => {
+    renderStates(
+      <WidgetStates
+        state="empty"
+        emptyLearnMoreHref="https://docs.example.com/learn"
+      />,
+    );
+
+    const cta = screen.getByRole('link', { name: /Learn more/i });
+    expect(cta).toHaveAttribute('href', 'https://docs.example.com/learn');
+    expect(cta.querySelector('svg')).toBeInTheDocument();
+  });
+
   it('should render the error state with a Get help secondary button CTA', () => {
     renderStates(<WidgetStates state="error" />);
 
