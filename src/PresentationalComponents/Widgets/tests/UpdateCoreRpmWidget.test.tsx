@@ -66,7 +66,10 @@ describe('UpdateCoreRpmWidget', () => {
     );
     expect(
       screen.getByRole('link', { name: 'View affected systems' }),
-    ).toHaveAttribute('href', expect.stringContaining('/packages/insights-core'));
+    ).toHaveAttribute(
+      'href',
+      expect.stringContaining('/packages/insights-core'),
+    );
   });
 
   it('does not fetch when access is denied', async () => {

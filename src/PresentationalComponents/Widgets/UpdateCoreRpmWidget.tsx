@@ -163,7 +163,10 @@ const UpdateCoreRpmWidgetContent = ({
 };
 
 const UpdateCoreRpmWidgetWithRbac = () => {
-  const { hasAccess, isLoading } = usePermissions('patch', PATCH_READ_PERMISSIONS);
+  const { hasAccess, isLoading } = usePermissions(
+    'patch',
+    PATCH_READ_PERMISSIONS,
+  );
 
   return (
     <UpdateCoreRpmWidgetContent
