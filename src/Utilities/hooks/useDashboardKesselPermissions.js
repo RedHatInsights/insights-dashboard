@@ -11,7 +11,6 @@ const RELATION_TO_WIDGET = {
   advisor_recommendation_results_view_assigned: 'advisor',
   patch_system_view_assigned: 'patch',
   vulnerability_vulnerability_results_view_assigned: 'vulnerability',
-  ros_read_analysis_assigned: 'ros',
 };
 
 const FALLBACK_PERMISSIONS = Object.fromEntries(

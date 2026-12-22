@@ -637,35 +637,6 @@ export default defineMessages({
       'Implement predictable processes. Shift teams to more predictable processes for continuous security visibility.',
   },
 
-  rosSystemsNotConfiguredMessage: {
-    id: 'rosSystemsNotConfiguredMessage',
-    description: 'no systems configured with resource optimization message',
-    defaultMessage:
-      'No systems configured yet? Get started with resource optimization.',
-  },
-  rosSystemsGenericMessage: {
-    id: 'rosSystemsGenericMessage',
-    description:
-      'when systems details are available in the resource optimization message',
-    defaultMessage:
-      'Red Hat recommends to assess and monitor cloud usage and optimization on these systems.',
-  },
-  waitingForData: {
-    id: 'waitingForData',
-    description: 'Resource Optimization - Waiting for data',
-    defaultMessage: 'Systems waiting for data',
-  },
-  systemsWithSuggestions: {
-    id: 'systemsWithSuggestions',
-    description: 'Resource Optimization - Systems with suggestions',
-    defaultMessage: 'Systems with suggestions',
-  },
-  totalSystems: {
-    id: 'totalSystems',
-    description: 'Resource Optimization - total Systems',
-    defaultMessage: 'Total systems',
-  },
-
   // Card headers
   advisorCardHeader1: {
     id: 'advisorCardHeader1',
@@ -687,22 +658,12 @@ export default defineMessages({
     description: 'Remediations card header',
     defaultMessage: 'Remediations',
   },
-  resourceOptimizationCardHeader: {
-    id: 'resourceOptimizationCardHeader',
-    description: 'Resource optimization card header',
-    defaultMessage: 'Resource optimization',
-  },
 
   // Card CTAs
   advisorCardCTA: {
     id: 'advisorCardCTA',
     description: 'Advisor card CTA',
     defaultMessage: 'View incidents',
-  },
-  rosCardConfigureSystemsCTA: {
-    id: 'rosCardConfigureSystemsCTA',
-    description: 'Resource Optimization Configure Systems CTA',
-    defaultMessage: 'Get started with configuration',
   },
 
   // Card messages
@@ -796,12 +757,6 @@ export default defineMessages({
     description: 'Zero state description for Malware app',
     defaultMessage:
       'The malware detection service monitors your RHEL hosts for the presence of known malware signatures to indicate potential threats that you can proactively address with your information security team.',
-  },
-  resourceOptimizationZeroState: {
-    id: 'resourceOptimizationZeroState',
-    description: 'Zero state description for Resource Optimization app',
-    defaultMessage:
-      'Resource Optimization enables users to assess and monitor their public RHEL cloud usage and provides guidance for opportunities for optimization.',
   },
   vulnerabilityZeroState: {
     id: 'vulnerabilityZeroState',

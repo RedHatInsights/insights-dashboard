@@ -6,7 +6,6 @@ import { PermissionContext } from '../../PermissionContext';
 import messages from '../../Messages';
 import { useIntl } from 'react-intl';
 import { useSelector } from 'react-redux';
-import ResourceOptimizationCard from '../../SmartComponents/ResourceOptimization/ResourceOptimizationCard';
 import { useChrome } from '@redhat-cloud-services/frontend-components/useChrome';
 import AdvisorCard from '../../SmartComponents/Advisor/Advisor';
 import ComplianceCard from '../../SmartComponents/Compliance/ComplianceCard';
@@ -66,8 +65,6 @@ const Dashboard = () => {
             {permission.remediations && <RemediationsCard />}
 
             {permission.patch && <PatchManagerCard />}
-
-            {permission.ros && <ResourceOptimizationCard />}
           </Masonry>
         </Grid>
       </PageSection>

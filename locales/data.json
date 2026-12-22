@@ -28,12 +28,6 @@
     "remediationsNoDataBody": "Create an Ansible Playbook to remediate or mitigate vulnerabilities or configuration issues.",
     "errorStateTitle": "{appName} has experienced an error. Contact Red Hat support if the problem persists.",
     "noSystemsTitleSatellite": "Get started with Red Hat Lightspeed",
-    "registerYourSystems": "Register your systems",
-    "rosSystemsNotConfiguredMessage": "No systems configured yet? Get started with resource optimization.",
-    "rosCardConfigureSystemsCTA": "Get started with configuration",
-    "rosSystemsGenericMessage": "Red Hat recommends to assess and monitor cloud usage and optimization on these systems.",
-    "waitingForData": "Systems waiting for data",
-    "systemsWithSuggestions": "Systems with suggestions",
-    "totalSystems": "Total systems"
+    "registerYourSystems": "Register your systems"
   }
 }

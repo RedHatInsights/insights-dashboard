@@ -13,7 +13,6 @@ const PermissionsProvider = ({ children }) => {
     patch: false,
     vulnerability: false,
     subscriptions: false,
-    ros: false,
     notifications: false,
   });
   const [arePermissionsReady, setArePermissionReady] = useState(false);
@@ -44,9 +43,6 @@ const PermissionsProvider = ({ children }) => {
           subscriptions:
             permissionList.includes('subscriptions:*:*') ||
             permissionList.includes('subscriptions:reports:read'),
-          ros:
-            permissionList.includes('ros:*:*') ||
-            permissionList.includes('ros:*:read'),
           notifications:
             permissionList.includes('notifications:*:*') ||
             permissionList.includes('notifications:events:read'),
@@ -66,7 +62,6 @@ const PermissionsProvider = ({ children }) => {
         patch: permissions.patch,
         vulnerability: permissions.vulnerability,
         subscriptions: permissions.subscriptions,
-        ros: permissions.ros,
         notifications: permissions.notifications,
       }}
     >
