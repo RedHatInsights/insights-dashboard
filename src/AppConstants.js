@@ -61,9 +61,4 @@ const REMEDIATIONS_BASE = '/remediations/v1';
 export const REMEDIATIONS_FETCH = 'REMEDIATIONS_FETCH';
 export const REMEDIATIONS_FETCH_URL = `${BASE_URL}${REMEDIATIONS_BASE}/remediations?sort=-updated_at&limit=4&offset=0&fields[data]=playbook_runs`;
 
-// Resource Optimization Constants
-const ROS_BASE = '/ros/v1';
-export const ROS_IS_CONFIGURED_FETCH = 'ROS_IS_CONFIGURED_FETCH';
-export const ROS_IS_CONFIGURED_FETCH_URL = `${BASE_URL}${ROS_BASE}/is_configured`;
-
 export const KESSEL_API_BASE_URL = '/api/kessel/v1beta2';

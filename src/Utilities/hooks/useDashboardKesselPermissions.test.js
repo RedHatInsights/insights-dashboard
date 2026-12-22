@@ -15,7 +15,6 @@ const FALLBACK_PERMISSIONS = {
   patch: false,
   vulnerability: false,
   subscriptions: false,
-  ros: false,
   notifications: false,
 };
 
@@ -142,7 +141,6 @@ describe('useDashboardKesselPermissions', () => {
           relation: 'vulnerability_vulnerability_results_view_assigned',
           allowed: false,
         },
-        { relation: 'ros_read_analysis_assigned', allowed: true },
       ],
     });
 
@@ -155,7 +153,6 @@ describe('useDashboardKesselPermissions', () => {
         remediations: true,
         patch: true,
         subscriptions: true,
-        ros: true,
       }),
     );
     expect(result.current.isLoading).toBe(false);

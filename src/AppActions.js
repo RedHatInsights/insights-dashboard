@@ -44,8 +44,3 @@ export const fetchRemediations = (options) => ({
   type: ActionTypes.REMEDIATIONS_FETCH,
   payload: fetchData(ActionTypes.REMEDIATIONS_FETCH_URL, {}, options),
 });
-
-export const fetchRosIsConfigured = (options) => ({
-  type: ActionTypes.ROS_IS_CONFIGURED_FETCH,
-  payload: fetchData(ActionTypes.ROS_IS_CONFIGURED_FETCH_URL, {}, options),
-});

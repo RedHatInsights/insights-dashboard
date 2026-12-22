@@ -51,11 +51,6 @@ const getAdvisorZeroState = () => ({
       description: messages.patchZeroState,
       link: '/insights/patch',
     },
-    {
-      title: 'Resource Optimization',
-      description: messages.resourceOptimizationZeroState,
-      link: '/insights/ros',
-    },
   ],
   documentation: [
     {
@@ -302,74 +297,6 @@ const getMalwareZeroState = () => ({
     {
       title: 'Assessing and Reporting Malware Signatures',
       link: 'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/assessing_and_reporting_malware_signatures_on_rhel_systems/index',
-    },
-  ],
-});
-
-const getResourceOptimizationZeroState = () => ({
-  header: {
-    description:
-      'Resource Optimization enables users to assess and monitor their public RHEL cloud usage and provides guidance for opportunities for optimization.',
-    commands: [
-      {
-        plainText: ` 1. Install & configure Performance Co-Pilot with use for ${formatBrandName(ZERO_STATE_BRAND_NAME, false)}`,
-      },
-      {
-        instructions: 'Download Ansible Playbook',
-        link: 'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/assessing_and_monitoring_rhel_resource_optimization_with_red_hat_lightspeed/assembly-ros-install#proc-installing-ros_assembly-ros-install',
-      },
-      { plainText: 'or' },
-      {
-        instructions: 'Complete the manual install',
-        link: 'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/assessing_and_monitoring_rhel_resource_optimization_with_red_hat_lightspeed/assembly-ros-install#proc-installing-ros_assembly-ros-install',
-      },
-      { plainText: '2. Register your host' },
-      {
-        instructions: 'RHEL 7, 8, 9, and 10:',
-        command: 'subscription-manager register',
-      },
-      {
-        singleClipboardCommand:
-          'yum -y install insights-client # necessary for some versions of RHEL 7 and 8',
-      },
-      { singleClipboardCommand: 'insights-client --register' },
-      {
-        linkWithinText:
-          'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/client_configuration_guide_for_red_hat_lightspeed/index',
-        partOne:
-          'Need help? Some systems from different sources require some additional steps. View the',
-        anchorText: 'Client Configuration Guide',
-        partTwo: ' for more details.',
-      },
-      {
-        plainText:
-          'NOTE: After configuration it may take up to 24 hours until suggestions are available',
-      },
-    ],
-    bulletPoints: [
-      'Track your system resource utilizations to make better business decisions.',
-      'Identify states such as oversized, undersized, idle, or under pressure & made adjustments to optimize.',
-    ],
-  },
-  otherApps: [
-    {
-      title: 'Advisor',
-      description: messages.advisorZeroState,
-      link: '/insights/advisor',
-    },
-  ],
-  documentation: [
-    {
-      title: 'Assessing and Monitoring RHEL Resource Optimization',
-      link: 'https://docs.redhat.com/en/documentation/red_hat_lightspeed/1-latest/html/assessing_and_monitoring_rhel_resource_optimization_with_red_hat_lightspeed/index',
-    },
-    {
-      title: 'Resource Optimization APIs',
-      link: 'https://console.redhat.com/docs/api/ros',
-    },
-    {
-      title: 'Configuring notifications & Integration',
-      link: NOTIFICATION_CONFIGURATION_LINK,
     },
   ],
 });
@@ -651,7 +578,6 @@ export const getZeroStateConstants = () => ({
   INSIGHTS_ZERO_STATE: getInsightsZeroState(),
   CONTENT_MANAGEMENT_ZERO_STATE: getContentManagementZeroState(),
   MALWARE_ZERO_STATE: getMalwareZeroState(),
-  RESOURCE_OPTIMIZATION_ZERO_STATE: getResourceOptimizationZeroState(),
   VULNERABILITY_ZERO_STATE: getVulnerabilityZeroState(),
   IMAGES_ZERO_STATE: getImagesZeroState(),
   REMEDIATION_PLANS_ZERO_STATE: getRemediationPlansZeroState(),
